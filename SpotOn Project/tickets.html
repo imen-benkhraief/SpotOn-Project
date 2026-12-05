@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpotOn - My Tickets</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/booking.css">
+</head>
+<body id="top">
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="SpotOn Logo" class="logo-img">
+                <span>Spot<strong>On</strong></span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">&#9776;</button>
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="events.html">Events</a>
+                <a href="booking.html">Booking</a>
+                <a href="tickets.html" class="active">My Tickets</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container section-block">
+        <div class="section-header">
+            <div>
+                <h1>My Tickets</h1>
+                <p class="section-subtitle">View, search, print, or cancel your simulated event passes.</p>
+            </div>
+            <a href="booking.html" class="btn">+ Book New Ticket</a>
+        </div>
+        <!-- Search bar -->
+        <section class="tickets-toolbar" aria-label="Search Tickets">
+            <form id="ticketSearchForm" class="search-form" onsubmit="return false;">
+                <label for="ticketSearchInput">Search by Reference Number:</label>
+                <div class="search-input-group">
+                    <input type="search" id="ticketSearchInput" name="q" placeholder="SPO-2026-2112">
+                    <button type="button" id="clearSearchBtn" class="btn-outline">Clear</button>
+                </div>
+            </form>
+            <p class="tickets-count">Showing <strong id="ticketsCount">0</strong> ticket(s)</p>
+        </section>
+        <!-- Tickets container (by js) -->
+        <section aria-label="Booked Passes">
+            <div class="tickets-grid" id="ticketsList"></div>
+            <!-- Empty state -->
+            <div class="empty-state" id="emptyTicketsState" hidden>
+                <h2>No Tickets Found :(</h2>
+                <p id="emptyTicketsMessage">You have not reserved any tickets yet.</p>
+                <a href="events.html" class="btn">Browse Events</a>
+            </div>
+        </section>
+        <!-- Entry guidelines -->
+        <details class="access-details">
+            <summary>How to Use Your Digital Pass at the Venue</summary>
+                <ul>
+                    <li>Click <strong>Print Pass</strong> on any ticket card to save as PDF or print a physical copy.</li>
+                    <li>Present your unique ticket reference ID and a valid ID card at the entrance 30 minutes before doors open.</li>
+                    <li>Canceling a reservation permanently deletes the pass and releases your seats back to the event.</li>
+                </ul>
+        </details>
+    </main>
+    <!-- Dialog: ticket cancellation -->
+    <dialog id="cancelTicketDialog" class="confirm-dialog">
+        <h3>Cancel Reservation?</h3>
+        <p>Are you sure you want to cancel ticket <strong id="cancelDialogRef"></strong>?</p>
+        <p>Your reserved seats will be released back into availability.</p>
+        <div class="dialog-actions">
+            <button type="button" id="confirmCancelBtn" class="btn btn-danger">Yes, Cancel Ticket :(</button>
+            <button type="button" id="abortCancelBtn" class="btn-outline">Keep Ticket :)</button>
+        </div>
+    </dialog>
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 SpotOn Tunisia - Academic project.</p>
+        </div>
+    </footer>
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+</html>
