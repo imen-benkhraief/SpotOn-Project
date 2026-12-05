@@ -1,0 +1,852 @@
+/* ==========================================================================
+   SpotOn : Booking, Home & My Tickets Styles
+   ========================================================================== */
+
+:root {
+  --primary: #19b5d8;        /* Top cyan-teal from logo pin */
+  --primary-dark: #128ca8;   /* Deeper cyan hover */
+  --secondary: #3b2667;      /* Deep violet-indigo from logo nib */
+  --secondary-dark: #251742; /* Dark plum-navy for headers/tables */
+  --accent: #5c7aea;         /* Periwinkle blue from bottom nib & text */
+  --brand-gradient: linear-gradient(135deg, #19b5d8 0%, #5c7aea 52%, #5a2d6e 100%);
+  --bg-light: #f6f8fc;
+  --surface: #ffffff;
+  --text-main: #1e2438;
+  --text-muted: #64708a;
+  --border-color: #e2e8f5;
+  --radius: 12px;
+  --shadow: 0 6px 20px rgba(59, 38, 103, 0.08);
+}
+
+/* ==========================================================================
+   1. index.html : Hero Carousel
+   ========================================================================== */
+.hero-section {
+  background: linear-gradient(135deg, #1e1538 0%, #3b2667 55%, #166088 100%);
+  padding: 2.75rem 0;
+  color: #ffffff;
+}
+
+.carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 34px rgba(20, 12, 42, 0.35);
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.45s ease-in-out;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding: 3rem 4.5rem;
+}
+
+.carousel-content .slide-category {
+  display: inline-block;
+  background: var(--primary);
+  color: #0b2239;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+}
+
+.carousel-content h1,
+.carousel-content h2 {
+  font-size: 2.1rem;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+  color: #ffffff;
+}
+
+.carousel-content p {
+  color: #e2e8f8;
+  margin-bottom: 1.25rem;
+  font-size: 1rem;
+}
+
+.slide-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: #bae6fd;
+  margin-bottom: 1.5rem;
+}
+
+.carousel-image img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 2px solid rgba(25, 181, 216, 0.4);
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(30, 21, 56, 0.78);
+  color: #ffffff;
+  border: 1px solid rgba(25, 181, 216, 0.35);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  z-index: 2;
+}
+
+.carousel-btn:hover {
+  background: var(--primary);
+  color: #0b2239;
+}
+
+.carousel-btn.prev {
+  left: 1rem;
+}
+
+.carousel-btn.next {
+  right: 1rem;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-bottom: 1.25rem;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.carousel-dot.active {
+  background: var(--primary);
+  transform: scale(1.25);
+}
+
+/* ==========================================================================
+   2. index.html : Dynamic Countdown Section
+   ========================================================================== */
+.countdown-section {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1.75rem 0;
+  box-shadow: 0 4px 16px rgba(59, 38, 103, 0.05);
+}
+
+.countdown-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.countdown-info .badge {
+  display: inline-block;
+  background: #e0f7fc;
+  color: #0e7490;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  margin-bottom: 0.35rem;
+}
+
+.countdown-info h2 {
+  font-size: 1.35rem;
+  color: var(--secondary);
+  margin-bottom: 0.2rem;
+}
+
+.countdown-info p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.countdown-timer {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.time-box {
+  background: var(--brand-gradient);
+  color: #ffffff;
+  min-width: 68px;
+  padding: 0.65rem 0.5rem;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(92, 122, 234, 0.25);
+}
+
+.time-box span {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.time-box small {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: #e0f2fe;
+}
+
+/* ==========================================================================
+   3. index.html : Categories, Benefits, Table 
+   ========================================================================== */
+.categories-section {
+  background: var(--bg-light);
+  padding: 3.5rem 0;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.category-card {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-decoration: none;
+  color: var(--text-main);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+}
+
+.category-icon {
+  display: inline-block;
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.category-card h3 {
+  color: var(--secondary);
+  margin-bottom: 0.4rem;
+}
+
+.category-card p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.benefit-card {
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  box-shadow: var(--shadow);
+}
+
+.benefit-card h3 {
+  color: var(--secondary);
+  margin-bottom: 0.5rem;
+}
+
+/* Tables (Tiers & Price Breakdown) */
+.table-responsive {
+  overflow-x: auto;
+  margin-bottom: 1.75rem;
+}
+
+.tiers-table,
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(59, 38, 103, 0.06);
+}
+
+.tiers-table caption,
+.price-table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  color: var(--secondary);
+  margin-bottom: 0.65rem;
+  font-size: 1.05rem;
+}
+
+.tiers-table th,
+.tiers-table td,
+.price-table th,
+.price-table td {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.tiers-table thead th,
+.price-table thead th {
+  background: var(--secondary);
+  color: #ffffff;
+}
+
+.tiers-table tbody tr:nth-child(even) {
+  background: #f8faff;
+}
+
+.price-table tfoot th {
+  background: #eef2ff;
+  color: var(--secondary);
+  font-size: 1.05rem;
+}
+
+/* <details> & <summary> */
+.access-details details,
+.summary-details {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.2rem;
+  margin-bottom: 0.85rem;
+}
+
+.access-details summary,
+.summary-details summary {
+  font-weight: 700;
+  color: var(--secondary);
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.access-details ul,
+.summary-details ul {
+  margin-top: 0.75rem;
+  padding-left: 1.4rem;
+  color: var(--text-main);
+}
+
+.access-details li,
+.summary-details li {
+  margin-bottom: 0.35rem;
+}
+
+/* ==========================================================================
+   4. index.html : Call to Action Banner
+   ========================================================================== */
+.cta-banner {
+  background: var(--brand-gradient);
+  color: #ffffff;
+  text-align: center;
+  padding: 3.25rem 1rem;
+  margin-top: 2rem;
+}
+
+.cta-content h2 {
+  font-size: 1.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.cta-content p {
+  max-width: 600px;
+  margin: 0 auto 1.5rem;
+  color: #f0f9ff;
+}
+
+.cta-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.cta-actions .btn {
+  display: inline-block;
+  padding: 0.65rem 1.35rem;
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--secondary);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.cta-actions .btn:hover {
+  background: #e0f7fc;
+  border-color: #e0f7fc;
+}
+
+.btn-outline-light {
+  display: inline-block;
+  padding: 0.65rem 1.35rem;
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline-light:hover {
+  background: #ffffff;
+  color: var(--secondary);
+}
+
+/* ==========================================================================
+   5. booking.html : Form & Summary Layout
+   ========================================================================== */
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.booking-form-section,
+.booking-summary {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+.booking-form-section h2,
+.booking-summary h2 {
+  color: var(--secondary);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.form-group {
+  margin-bottom: 1.15rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--text-main);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.68rem 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.98rem;
+  background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(92, 122, 234, 0.16);
+}
+
+/* Validation Feedback */
+.form-group input:invalid:not(:placeholder-shown) {
+  border-color: #e11d48;
+}
+
+.form-group input:valid:not(:placeholder-shown) {
+  border-color: #0d9488;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-fieldset {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.1rem 1.25rem 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-fieldset legend {
+  font-weight: 700;
+  color: var(--secondary);
+  padding: 0 0.5rem;
+}
+
+.promo-input-group {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.promo-input-group input {
+  flex: 1;
+}
+
+.form-hint {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.form-hint.success {
+  color: #0d9488;
+  font-weight: 600;
+}
+
+.form-hint.error {
+  color: #be123c;
+  font-weight: 600;
+}
+
+.error-message {
+  background: #ffe4e6;
+  color: #9f1239;
+  border-left: 4px solid #e11d48;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.simulation-notice {
+  background: #eef6ff;
+  border-left: 4px solid var(--primary);
+  color: #1e3a5f;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.btn-full {
+  width: 100%;
+  text-align: center;
+  padding: 0.85rem;
+  font-size: 1.05rem;
+  background: var(--brand-gradient);
+  border: none;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.btn-full:hover {
+  opacity: 0.93;
+}
+
+/* Summary Aside & <meter> */
+.summary-event-card {
+  background: #f6f8fc;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.25rem;
+}
+
+.summary-event-card h3 {
+  color: var(--secondary);
+  margin-bottom: 0.25rem;
+}
+
+.summary-event-card p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 0.85rem;
+}
+
+.seats-gauge label {
+  display: block;
+  font-size: 0.88rem;
+  margin-bottom: 0.3rem;
+}
+
+.seats-gauge meter {
+  width: 100%;
+  height: 16px;
+}
+
+.summary-details {
+  margin-top: 1.25rem;
+}
+
+/* ==========================================================================
+   6. tickets.html : Search Bar & Printable Ticket Cards
+   ========================================================================== */
+.tickets-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.search-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--secondary);
+}
+
+.search-input-group {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.search-input-group input {
+  min-width: 260px;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.tickets-count {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.tickets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.ticket-card {
+  background: var(--surface);
+  border: 2px dashed var(--accent);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.ticket-header {
+  background: var(--brand-gradient);
+  color: #ffffff;
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ticket-ref {
+  font-family: monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ticket-tier-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.ticket-body {
+  padding: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+.ticket-info h3 {
+  color: var(--secondary);
+  margin-bottom: 0.5rem;
+  font-size: 1.15rem;
+}
+
+.ticket-info p {
+  font-size: 0.9rem;
+  color: var(--text-main);
+  margin-bottom: 0.3rem;
+}
+
+.ticket-qr-box {
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.ticket-qr {
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.ticket-qr-box small {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+.ticket-footer {
+  background: #f6f8fc;
+  border-top: 1px dashed var(--border-color);
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.btn-danger {
+  background: #e11d48;
+  color: #ffffff;
+  border: none;
+}
+
+.btn-danger:hover {
+  background: #be123c;
+}
+
+.empty-state {
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 3rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.empty-state h2 {
+  color: var(--secondary);
+  margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+/* ==========================================================================
+   7. <dialog> MODAL
+   ========================================================================== */
+.confirm-dialog {
+  border: none;
+  border-radius: 14px;
+  padding: 2rem;
+  max-width: 440px;
+  width: 90%;
+  box-shadow: 0 20px 45px rgba(37, 23, 66, 0.3);
+  margin: auto;
+}
+
+.confirm-dialog::backdrop {
+  background: rgba(20, 12, 42, 0.65);
+}
+
+.confirm-dialog h3 {
+  color: var(--secondary);
+  margin-bottom: 0.65rem;
+  font-size: 1.35rem;
+}
+
+.confirm-dialog p {
+  margin-bottom: 0.75rem;
+  color: var(--text-main);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* ==========================================================================
+   8. Responsive & print styles
+   ========================================================================== */
+@media (max-width: 860px) {
+  .carousel-slide {
+    grid-template-columns: 1fr;
+    padding: 2rem 3.25rem;
+  }
+
+  .carousel-image img {
+    height: 200px;
+  }
+
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket-body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Print Styles for Ticket Cards */
+@media print {
+  .site-header,
+  .tickets-toolbar,
+  .section-header a,
+  .ticket-footer,
+  .access-details,
+  .site-footer {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .ticket-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 2px solid #000000;
+  }
+}
