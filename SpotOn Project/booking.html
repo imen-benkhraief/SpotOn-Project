@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpotOn - Ticket Booking</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/booking.css">
+</head>
+<body id="top">
+    <!-- Header & navigation -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="SpotOn Logo" class="logo-img">
+                <span>Spot<strong>On</strong></span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">&#9776;</button>
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="events.html">Events</a>
+                <a href="booking.html" class="active">Booking</a>
+                <a href="tickets.html">My Tickets</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container section-block">
+        <div class="section-header">
+            <div>
+                <h1>Book Your Tickets</h1>
+                <p class="section-subtitle">Select your event, choose your ticket category, and confirm your simulated reservation.</p>
+            </div>
+        </div>
+        <div class="booking-layout">
+            <!-- Booking form structurée -->
+            <section class="booking-form-section" aria-labelledby="formHeading">
+                <h2 id="formHeading">Reservation Details</h2>
+                <form id="bookingForm" name="bookingForm">
+                    <!-- Selection d'event -->
+                    <div class="form-group">
+                        <label for="eventSelect">Select Event</label>
+                        <select id="eventSelect" name="eventId" required>
+                            <option value="">Choose an event</option>
+                            <!-- Options by js -->
+                        </select>
+                    </div>
+                    <!-- Categorie et quantité -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ticketCategory">Ticket Category</label>
+                            <select id="ticketCategory" name="category" required>
+                                <option value="Standard">Standard</option>
+                                <option value="Student">Student (-20% ID required)</option>
+                                <option value="VIP">VIP</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ticketQuantity">Quantity (1 to 5)</label>
+                            <input type="number" id="ticketQuantity" name="quantity" value="1" min="1" max="5" step="1" required>
+                        </div>
+                    </div>
+                    <!-- Details participant -->
+                    <fieldset class="form-fieldset">
+                        <legend>Participant Information</legend>
+                        <div class="form-group">
+                            <label for="participantName">Full Name </label>
+                            <input type="text" id="participantName" name="fullName" minlength="3" required placeholder="Flen Lfouleni">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="participantEmail">Email Address </label>
+                                <input type="email" id="participantEmail" name="email" required placeholder="flen.lfouleni@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="participantPhone">Phone Number </label>
+                                <input type="tel" id="participantPhone" name="phone" pattern="[0-9]{8}" required placeholder="22345678">
+                            </div>
+                        </div>
+                    </fieldset>
+                    <!-- Code promo -->
+                    <div class="form-group">
+                        <label for="promoCode">Promo Code</label>
+                        <div class="promo-input-group">
+                            <input type="text" id="promoCode" name="promoCode" placeholder="YeyPromo">
+                            <button type="button" id="applyPromoBtn" class="btn-outline">Apply</button>
+                        </div>
+                        <small id="promoMessage" class="form-hint" aria-live="polite"></small>
+                    </div>
+                    <!-- Validation / availability -->
+                    <p id="bookingError" class="error-message" role="alert" hidden></p>
+                    <button type="submit" id="submitBookingBtn" class="btn btn-full">Confirm Reservation</button>
+                </form>
+            </section>
+            <!-- Cart & price table -->
+            <aside class="booking-summary" aria-labelledby="summaryHeading">
+                <h2 id="summaryHeading">Order Summary</h2>
+                <!-- Preview: selected event -->
+                <div class="summary-event-card" id="summaryEventCard">
+                    <h3 id="summaryEventTitle">Select an event</h3>
+                    <p id="summaryEventMeta">Date &bull; Venue</p>
+                    <div class="seats-gauge">
+                        <label for="seatsMeter">Remaining Seats: <strong id="summarySeatsCount">--</strong></label>
+                        <meter id="seatsMeter" value="0" min="0" max="100" low="10" high="50" optimum="80">0 seats</meter>
+                    </div>
+                </div>
+                <!-- Price breakdown -->
+                <table class="price-table">
+                    <caption>Price Breakdown (TND)</caption>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Unit Price (<span id="summaryTierLabel">Standard</span>)</td>
+                            <td id="summaryUnitPrice">0.00 TND</td>
+                        </tr>
+                        <tr>
+                            <td>Quantity</td>
+                            <td id="summaryQty">1</td>
+                        </tr>
+                        <tr>
+                            <td>Subtotal</td>
+                            <td id="summarySubtotal">0.00 TND</td>
+                        </tr>
+                        <tr>
+                            <td>Promo Discount</td>
+                            <td id="summaryDiscount">- 0.00 TND</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th>Total to Pay</th>
+                            <th id="summaryTotal">0.00 TND</th>
+                        </tr>
+                    </tfoot>
+                </table>
+                <!-- Summary -->
+                <details class="summary-details">
+                    <summary>Reservation &amp; Promo Terms</summary>
+                    <ul>
+                        <li>Maximum <strong>5 tickets</strong> per reservation.</li>
+                        <li>Available promo codes: <code>YeyPromo</code> (10% off) or <code>Reservini</code> (15% off).</li>
+                        <li>Seats are deducted immediately upon confirmation.</li>
+                    </ul>
+                </details>
+            </aside>
+        </div>
+    </main>
+    <!-- Confirmation -->
+    <dialog id="bookingConfirmDialog" class="confirm-dialog">
+        <h3>Reservation Confirmed!</h3>
+        <p>Your booking has been saved successfully.</p>
+        <p><strong>Ticket Reference:</strong> <span id="dialogTicketRef"></span></p>
+        <div class="dialog-actions">
+            <a href="tickets.html" class="btn">View My Tickets</a>
+            <button type="button" id="closeDialogBtn" class="btn-outline">Book Another</button>
+        </div>
+    </dialog>
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 SpotOn Tunisia - Academic project.</p>
+        </div>
+    </footer>
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+</html>
