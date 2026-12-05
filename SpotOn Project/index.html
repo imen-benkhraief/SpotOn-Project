@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpotOn — Event Discovery &amp; Ticketing</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/booking.css">
+</head>
+<body id="top">
+    <!-- header -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="SpotOn Logo" class="logo-img">
+                <span>Spot<strong>On</strong></span>
+            </a>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">&#9776</button>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html" class="active">Home</a>  
+                <a href="events.html">Events</a> 
+                <a href="booking.html">Booking</a> 
+                <a href="tickets.html">My Tickets</a>
+                <a href="contact.html">Contact</a>       
+            </nav>
+        </div>
+    </header>
+    <main>
+        <!-- Hero banner -->
+        <section class="hero-section" aria-label="Featured Events">
+            <div class="container">
+                <div class="carousel" id="heroCarousel">
+                    <!-- slides with js -->
+                     <div class="carousel-track" id="carouselTrack"></div>
+                     <button type="button" class="carousel-btn prev" id="carouselPrev" aria-label="Previous event">&#10094</button>
+                     <button type="button" class="carousel-btn next" id="carouselNext" aria-label="Next event">&#10095</button>
+                     <div class="carousel-dots" id="carouselDots" aria-label="Slide indicators"></div>
+                </div>
+            </div>
+        </section>
+        <!-- Countdown -->
+        <section class="countdown-section" aria-label="Next Event Countdown">
+            <div class="container countdown-wrapper">
+                <div class="countdown-info">
+                    <span class="badge">Next Up</span>
+                    <h2 id="countdownEventTitle">Loading next event...</h2>
+                    <p id="countdownEventMeta">Sousse &bull; Upcoming</p>
+                </div>
+                <div class="countdown-timer" id="countdownTimer" role="timer">
+                    <div class="time-box">
+                        <span id="cdDays">00</span>
+                        <small>Days</small>
+                    </div>
+                    <div class="time-box">
+                        <span id="cdHours">00</span>
+                        <small>Hours</small>
+                    </div>
+                    <div class="time-box">
+                        <span id="cdMinutes">00</span>
+                        <small>Minutes</small>
+                    </div>
+                    <div class="time-box">
+                        <span id="cdSeconds">00</span>
+                        <small>Seconds</small>
+                    </div>
+                </div>
+                <a href="booking.html" id="countdownBookBtn" class="btn">Book Now</a>
+            </div>
+        </section>
+        <!-- A venir -->
+        <section class="section-block container" aria-labelledby="upcomingHeading">
+            <div class="section-header">
+                <div>
+                    <h2 id="upcomingHeading">Upcoming Events</h2>
+                    <p class="section-subtitle">Explore the next concerts, conferences, workshops, and competitions across Tunisia.</p>
+                </div>
+                <a href="events.html" class="btn-outline">View All Events &rarr;</a>
+            </div>
+            <!-- Grid with js -->
+            <div class="events-grid" id="upcomingEventsGrid"></div>
+        </section>
+        <!-- Categories populaires -->
+        <section class="section-block categories-section" aria-labelledby="categoriesHeading">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2 id="categoriesHeading">Popular Categories</h2>
+                        <p class="section-subtitle">Choose a category to filter events that match your interests.</p>
+                    </div>
+                </div>
+            <div class="categories-grid">
+                <a href="events.html?category=Conference" class="category-card">
+                    <span class="category-icon" aria-hidden="true">&#127908;</span>
+                    <h3>Conferences</h3>
+                    <p>Tech summits, business forums, and expert talks.</p>
+                </a>
+                <a href="events.html?category=Concert" class="category-card">
+                    <span class="category-icon" aria-hidden="true">&#127925;</span>
+                    <h3>Concerts</h3>
+                    <p>Live music, festivals, and cultural performances.</p>
+                </a>
+                <a href="events.html?category=Workshop" class="category-card">
+                    <span class="category-icon" aria-hidden="true">&#128736;</span>
+                    <h3>Workshops</h3>
+                    <p>Hands-on sessions in design, robotics, and photography.</p>
+                </a>
+                <a href="events.html?category=Competition" class="category-card">
+                    <span class="category-icon" aria-hidden="true">&#127942;</span>
+                    <h3>Competitions</h3>
+                    <p>Hackathons, e-sports tournaments, and marathons.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Avantages et modalités d'acces -->
+    <section class="section-block container" aria-labelledby="benefitsHeading">
+        <div class="section-header">
+            <div>
+                <h2 id="benefitsHeading">Benefits &amp; Access Guidelines</h2>
+                <p class="section-subtitle">Everything you need to know before reserving your pass.</p>
+            </div>
+        </div>
+        <div class="benefits-grid">
+            <article class="benefit-card">
+                <h3>Instant Digital Pass</h3>
+                <p>Get a unique booking reference immediately upon reservation, ready to view or print anytime in <strong>My Tickets</strong>.</p>
+            </article>
+            <article class="benefit-card">
+                <h3>Live Seat Availability</h3>
+                <p>Reserve 1 to 5 seats per booking with real-time seat updates and transparent pricing in Tunisian Dinars (<strong>TND</strong>).</p>
+            </article>
+            <article class="benefit-card">
+                <h3>Simulated Checkout</h3>
+                <p>Test promo codes and ticket tiers freely, all reservations on SpotOn are academic simulations with no real bank charges.</p>
+            </article>
+        </div>
+        <!-- Table -->
+        <div class="access-details">
+            <details open>
+            <summary>Venue Entry &amp; Check-In Rules</summary>
+            <ul>
+                <li>Doors open <strong>30 minutes</strong> before the scheduled start time.</li>
+                <li>Present your printed digital pass or unique ticket reference ID at the entrance.</li>
+                <li>A valid ID card (or student ID for Student passes) is required for verification.</li>
+            </ul>
+            </details>
+            <details>
+                <summary>Booking Limits &amp; Cancellation Policy</summary>
+                <ul>
+                    <li>Each reservation allows between <strong>1 and 5 tickets</strong> per order.</li>
+                    <li>You can cancel a simulated reservation anytime in <strong>My Tickets</strong> to release your seats back into availability.</li>
+                </ul>
+            </details>
+        </div>
+        <!-- Call to action -->
+        <section class="cta-banner" aria-labelledby="ctaHeading">
+            <div class="container cta-content">
+                <h2 id="ctaHeading">Ready to lock in your next spot?</h2>
+                <p>Explore events, reserve seats, or view your passes.</p>
+                <div class="cta-actions">
+                    <a href="#top" class="btn">Jump to Menu &uarr;</a>
+                    <a href="events.html" class="btn-outline-light">Browse Catalog</a>
+                </div>
+            </div>
+    </section>
+    </main>
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 SpotOn Tunisia &mdash; Academic project.</p>
+        </div>
+    </footer>
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+</html>
