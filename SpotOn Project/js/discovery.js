@@ -21,23 +21,35 @@ document.addEventListener("DOMContentLoaded", () => {
   const eventsGrid = document.getElementById("eventsGrid");
 
   if (eventsGrid) {
-    function getEvents() {
-      const savedEvents = localStorage.getItem("spoton_events");
+  function getEvents() {
+    const initialEvents =
+      typeof EVENTS_DATA !== "undefined" ? EVENTS_DATA : [];
 
-      if (savedEvents) {
-        return JSON.parse(savedEvents);
-      }
+    const saved = localStorage.getItem("spoton_events");
 
-      const initialEvents =
-        typeof EVENTS_DATA !== "undefined" ? EVENTS_DATA : [];
-
-      localStorage.setItem(
-        "spoton_events",
-        JSON.stringify(initialEvents)
-      );
-
+    if (!saved) {
+      localStorage.setItem("spoton_events", JSON.stringify(initialEvents));
       return initialEvents;
     }
+
+    const savedEvents = JSON.parse(saved);
+
+    // Add new events from data.js while keeping saved updates for existing events.
+    const events = initialEvents.map((event) => {
+      const savedEvent = savedEvents.find((item) => item.id === event.id);
+      return savedEvent ? { ...event, ...savedEvent } : event;
+    });
+
+    // Keep any saved events that are not in data.js.
+    savedEvents.forEach((savedEvent) => {
+      if (!events.some((event) => event.id === savedEvent.id)) {
+        events.push(savedEvent);
+      }
+    });
+
+    localStorage.setItem("spoton_events", JSON.stringify(events));
+    return events;
+  }
 
     const eventSearch = document.getElementById("eventSearch");
     const categoryFilter = document.getElementById("categoryFilter");

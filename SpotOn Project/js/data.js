@@ -86,8 +86,7 @@ const EVENTS_DATA = [
     status: "Sold Out",
     image: "assets/events/jazz-garden.jpg",
     description: "A relaxed evening of jazz music in a beautiful garden."
-  }
-    ,
+  },
   {
     id: 7,
     title: "Sousse Photography Walk",

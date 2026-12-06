@@ -5,13 +5,35 @@ document.addEventListener("DOMContentLoaded", () => {
   const TIER_MULTIPLIERS = { Standard: 1.0, Student: 0.8, VIP: 1.5 };
   const PROMO_CODES = { SPOT10: 0.1, WELCOME15: 0.15 };
 
-  function getEvents() {
-    const saved = localStorage.getItem("spoton_events");
-    if (saved) return JSON.parse(saved);
-    const initial = typeof EVENTS_DATA !== "undefined" ? EVENTS_DATA : [];
-    localStorage.setItem("spoton_events", JSON.stringify(initial));
-    return initial;
+function getEvents() {
+  const initialEvents =
+    typeof EVENTS_DATA !== "undefined" ? EVENTS_DATA : [];
+
+  const saved = localStorage.getItem("spoton_events");
+
+  if (!saved) {
+    localStorage.setItem("spoton_events", JSON.stringify(initialEvents));
+    return initialEvents;
   }
+
+  const savedEvents = JSON.parse(saved);
+
+  // Add new events from data.js while keeping saved updates for existing events.
+  const events = initialEvents.map((event) => {
+    const savedEvent = savedEvents.find((item) => item.id === event.id);
+    return savedEvent ? { ...event, ...savedEvent } : event;
+  });
+
+  // Keep any saved events that are not in data.js.
+  savedEvents.forEach((savedEvent) => {
+    if (!events.some((event) => event.id === savedEvent.id)) {
+      events.push(savedEvent);
+    }
+  });
+
+  localStorage.setItem("spoton_events", JSON.stringify(events));
+  return events;
+}
 
   function getTickets() {
     return JSON.parse(localStorage.getItem("spoton_tickets") || "[]");
