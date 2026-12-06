@@ -201,7 +201,7 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("closeContactDialog");
 
     contactForm.addEventListener("submit", (event) => {
-      event.preventEvent();
+      event.preventDefault();
 
       if (!contactForm.checkValidity()) {
         contactForm.reportValidity();
