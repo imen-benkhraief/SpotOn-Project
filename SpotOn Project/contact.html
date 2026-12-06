@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpotOn - Contact Us</title>
+
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/discovery.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="SpotOn Logo" class="logo-img">
+                <span>Spot<strong>On</strong></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                &#9776;
+            </button>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="events.html">Events</a>
+                <a href="booking.html">Booking</a>
+                <a href="tickets.html">My Tickets</a>
+                <a href="contact.html" class="active">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container section-block contact-page">
+        <div class="section-header">
+            <div>
+                <h1>Contact Us</h1>
+                <p class="section-subtitle">
+                    Have a question? Send us a message and we will help you.
+                </p>
+            </div>
+        </div>
+
+        <div class="contact-layout">
+            <!-- Contact information -->
+            <aside class="contact-info">
+                <h2>SpotOn Team</h2>
+
+                <div class="contact-item">
+                    <span class="contact-icon" aria-hidden="true">&#128231;</span>
+                    <div>
+                        <strong>Email</strong>
+                        <p>hello@spoton.tn</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span class="contact-icon" aria-hidden="true">&#128222;</span>
+                    <div>
+                        <strong>Phone</strong>
+                        <p>+216 71 000 000</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span class="contact-icon" aria-hidden="true">&#128205;</span>
+                    <div>
+                        <strong>Address</strong>
+                        <p>Sousse, Tunisia</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Contact form -->
+            <section class="contact-form-card">
+                <h2>Send a Message</h2>
+
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="contactName">Full Name</label>
+                        <input
+                            type="text"
+                            id="contactName"
+                            name="name"
+                            minlength="3"
+                            placeholder="Flen Lfouleni"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address</label>
+                            <input
+                                type="email"
+                                id="contactEmail"
+                                name="email"
+                                placeholder="flen@example.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactPhone">Phone Number</label>
+                            <input
+                                type="tel"
+                                id="contactPhone"
+                                name="phone"
+                                pattern="[0-9]{8}"
+                                placeholder="22345678"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactSubject">Subject</label>
+                        <select id="contactSubject" name="subject" required>
+                            <option value="">Choose a subject</option>
+                            <option value="Booking">Booking</option>
+                            <option value="Cancellation">Cancellation</option>
+                            <option value="Event Information">Event Information</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactMessage">Message</label>
+                        <textarea
+                            id="contactMessage"
+                            name="message"
+                            minlength="10"
+                            rows="6"
+                            placeholder="Write your message here..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <p id="contactError" class="error-message" role="alert" hidden></p>
+
+                    <button type="submit" class="btn btn-full">
+                        Send Message
+                    </button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- Success dialog -->
+    <dialog id="contactSuccessDialog" class="confirm-dialog">
+        <h3>Message Sent!</h3>
+        <p>Thank you for contacting SpotOn.</p>
+
+        <div class="dialog-actions">
+            <button type="button" id="closeContactDialog" class="btn">
+                OK
+            </button>
+        </div>
+    </dialog>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 SpotOn Tunisia - Academic project.</p>
+        </div>
+    </footer>
+
+    <script src="js/discovery.js"></script>
+</body>
+</html>
