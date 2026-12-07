@@ -3,11 +3,11 @@
    ========================================================================== */
 
 :root {
-  --primary: #19b5d8;        /* Top cyan-teal from logo pin */
-  --primary-dark: #128ca8;   /* Deeper cyan hover */
-  --secondary: #3b2667;      /* Deep violet-indigo from logo nib */
-  --secondary-dark: #251742; /* Dark plum-navy for headers/tables */
-  --accent: #5c7aea;         /* Periwinkle blue from bottom nib & text */
+  --primary: #19b5d8;        
+  --primary-dark: #128ca8;   
+  --secondary: #3b2667;      
+  --secondary-dark: #251742; 
+  --accent: #5c7aea;         
   --brand-gradient: linear-gradient(135deg, #19b5d8 0%, #5c7aea 52%, #5a2d6e 100%);
   --bg-light: #f6f8fc;
   --surface: #ffffff;

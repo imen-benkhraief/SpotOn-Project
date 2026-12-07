@@ -3,7 +3,7 @@
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
   const TIER_MULTIPLIERS = { Standard: 1.0, Student: 0.8, VIP: 1.5 };
-  const PROMO_CODES = { SPOT10: 0.1, WELCOME15: 0.15 };
+  const PROMO_CODES = { YEYPROMO: 0.1, RESERVINI: 0.15 };
 
 function getEvents() {
   const initialEvents =
@@ -88,8 +88,8 @@ function getEvents() {
         carouselTrack.style.transform = `translateX(-${slideIndex * 100}%)`;
       };
 
-      document.getElementById("prevSlideBtn")?.addEventListener("click", () => showSlide(slideIndex - 1));
-      document.getElementById("nextSlideBtn")?.addEventListener("click", () => showSlide(slideIndex + 1));
+      document.getElementById("carouselPrev")?.addEventListener("click", () => showSlide(slideIndex - 1));
+      document.getElementById("carouselNext")?.addEventListener("click", () => showSlide(slideIndex + 1));
     }
 
     // Countdown : nearest event
@@ -99,15 +99,15 @@ function getEvents() {
     if (nextEvent && cdTitle) {
       cdTitle.textContent = nextEvent.title;
       document.getElementById("countdownEventMeta").textContent = `${nextEvent.date} • ${nextEvent.venue}, ${nextEvent.city}`;
-      document.getElementById("countdownBookLink").href = `booking.html?id=${nextEvent.id}`;
+      document.getElementById("countdownBookBtn").href = `booking.html?id=${nextEvent.id}`;
 
       const target = new Date(nextEvent.date).getTime();
       const tick = () => {
         const diff = Math.max(0, target - Date.now());
         document.getElementById("cdDays").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
         document.getElementById("cdHours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
-        document.getElementById("cdMins").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
-        document.getElementById("cdSecs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+        document.getElementById("cdMinutes").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+        document.getElementById("cdSeconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
       };
       tick();
       setInterval(tick, 1000);
