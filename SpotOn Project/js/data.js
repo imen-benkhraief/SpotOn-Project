@@ -14,7 +14,7 @@ const EVENTS_DATA = [
     totalSeats: 200,
     seatsRemaining: 128,
     status: "Upcoming",
-    image: "assets/events/digital-summit.jpg",
+    image: "assets/sds.jpg",
     description: "A conference about technology, innovation, and digital careers."
   },
   {
@@ -28,7 +28,7 @@ const EVENTS_DATA = [
     totalSeats: 300,
     seatsRemaining: 74,
     status: "Upcoming",
-    image: "assets/events/music-night.jpg",
+    image: "assets/mmn.jpg",
     description: "An energetic night of Tunisian music and local performances."
   },
   {
@@ -42,7 +42,7 @@ const EVENTS_DATA = [
     totalSeats: 60,
     seatsRemaining: 32,
     status: "Upcoming",
-    image: "assets/events/design-workshop.jpg",
+    image: "assets/ui_ux.jpg",
     description: "Learn the basics of user interface and experience design."
   },
   {
@@ -56,7 +56,7 @@ const EVENTS_DATA = [
     totalSeats: 150,
     seatsRemaining: 96,
     status: "Upcoming",
-    image: "assets/events/hackathon.jpg",
+    image: "assets/hackathon.jpg",
     description: "Build creative digital solutions with a team in one exciting day."
   },
   {
@@ -70,7 +70,7 @@ const EVENTS_DATA = [
     totalSeats: 180,
     seatsRemaining: 55,
     status: "Upcoming",
-    image: "assets/events/startup-forum.jpg",
+    image: "assets/startup_forum.jpg",
     description: "Meet entrepreneurs and discover new startup opportunities."
   },
   {
@@ -84,7 +84,7 @@ const EVENTS_DATA = [
     totalSeats: 250,
     seatsRemaining: 0,
     status: "Sold Out",
-    image: "assets/events/jazz-garden.jpg",
+    image: "assets/jazz.jpg",
     description: "A relaxed evening of jazz music in a beautiful garden."
   },
   {
@@ -98,7 +98,7 @@ const EVENTS_DATA = [
     totalSeats: 40,
     seatsRemaining: 28,
     status: "Upcoming",
-    image: "assets/events/photography-walk.jpg",
+    image: "assets/sousse_photo.jpg",
     description: "Explore photography techniques while discovering the streets of Sousse."
   },
   {
@@ -112,7 +112,7 @@ const EVENTS_DATA = [
     totalSeats: 120,
     seatsRemaining: 85,
     status: "Upcoming",
-    image: "assets/events/startup-weekend.jpg",
+    image: "assets/startup-week.jpg",
     description: "Work with a team to develop and present a new startup idea."
   },
   {
@@ -126,7 +126,7 @@ const EVENTS_DATA = [
     totalSeats: 250,
     seatsRemaining: 190,
     status: "Upcoming",
-    image: "assets/events/tech-conference.jpg",
+    image: "assets/MTC.jpg",
     description: "Hear from technology professionals about innovation and digital careers."
   },
   {
@@ -140,7 +140,7 @@ const EVENTS_DATA = [
     totalSeats: 300,
     seatsRemaining: 210,
     status: "Upcoming",
-    image: "assets/events/hammamet-festival.jpg",
+    image: "assets/festival.hammamet.jpg",
     description: "Enjoy an evening of live music and performances by Tunisian artists."
   },
   {
@@ -154,7 +154,7 @@ const EVENTS_DATA = [
     totalSeats: 50,
     seatsRemaining: 36,
     status: "Upcoming",
-    image: "assets/events/robotics-workshop.jpg",
+    image: "assets/robotics_begi.jpg",
     description: "Build and program a simple robot in this beginner-friendly workshop."
   },
   {
@@ -168,7 +168,7 @@ const EVENTS_DATA = [
     totalSeats: 100,
     seatsRemaining: 64,
     status: "Upcoming",
-    image: "assets/events/esports-cup.jpg",
+    image: "assets/esport.jpg",
     description: "Compete with local players in a friendly gaming tournament."
   },
   {
@@ -182,7 +182,7 @@ const EVENTS_DATA = [
     totalSeats: 160,
     seatsRemaining: 112,
     status: "Upcoming",
-    image: "assets/events/creative-careers.jpg",
+    image: "assets/career.jpg",
     description: "Meet creative professionals and learn about careers in design, media, and technology."
   }
 ];
