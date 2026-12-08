@@ -56,7 +56,7 @@ const EVENTS_DATA = [
     totalSeats: 150,
     seatsRemaining: 96,
     status: "Upcoming",
-    image: "assets/hackathon.jpg",
+    image: "assets/hackathon.png",
     description: "Build creative digital solutions with a team in one exciting day."
   },
   {
@@ -84,7 +84,7 @@ const EVENTS_DATA = [
     totalSeats: 250,
     seatsRemaining: 0,
     status: "Sold Out",
-    image: "assets/jazz.jpg",
+    image: "assets/jazz.png",
     description: "A relaxed evening of jazz music in a beautiful garden."
   },
   {
@@ -140,7 +140,7 @@ const EVENTS_DATA = [
     totalSeats: 300,
     seatsRemaining: 210,
     status: "Upcoming",
-    image: "assets/festival.hammamet.jpg",
+    image: "assets/hammamet-festival.jpg",
     description: "Enjoy an evening of live music and performances by Tunisian artists."
   },
   {
@@ -154,7 +154,7 @@ const EVENTS_DATA = [
     totalSeats: 50,
     seatsRemaining: 36,
     status: "Upcoming",
-    image: "assets/robotics_begi.jpg",
+    image: "assets/robotics-beginners.jpg",
     description: "Build and program a simple robot in this beginner-friendly workshop."
   },
   {
